@@ -29,8 +29,35 @@ Whilst iVar2 is equal to zero or inside the geo-fence function, a string is disp
 
 Since the conditionals instructions are JE which is the same as JZ which triggers on a zero flag, setting breakpoints at the testing instructions and changing the register of EAX to 0x1 can prevent the code from executing the jumps.
 
-Using GDB we can set breakpoints at the memory addresses and set the registers, so we end up with the FLAG: HTB{Y0U_F0UND_P0551BL3_R00TK1T5_!!}
+Using GDB we can set breakpoints at the memory addresses and set the registers, so we end up with the FLAG: HTB{Y0U_F0UND_P0551BL3_R00TK1T5_!!}.
 
 <img src="/ADFCSC2026/img/RE6.png" width=50% height=50%>
+
+## Forensics and Malware Analysis
+
+Description of challenge: We were given an executable file and had to answer questions prompted by a netcat terminal to obtain the flag.
+
+Tools: IDA, Detect it Easy, UPX
+
+The first question asked for the MD5 hash of the file. Using Detect it Easy we are able to directly obtain the MD5, SHA1, and SHA2.
+
+MD5: 596c7b8801ce3d4428e01773449ae9dceebc95d470f7d00e29a2928be1d09de1
+
+The second question asked wether the file was packed. From parsing the file in Detect it Easy we see that the file is packed and also what it was packed with, UPX, which allows us to unpack it.
+
+<img src="/ADFCSC2026/img/malware2.png" width=50% height=50%>
+
+Using Detect it Easy on the unpacked file gives us another hash as the file has changed, which answers the third question about the Imhash.
+
+Imhash after unpacking: 594733ea26698876bc21b300c7871672
+
+The malware contacts the IPs: 77.74.198.52 and tries to process inject to Svhost.exe, using IDA we found the hardcoded string to the exe it is trying to inject into.
+
+<img src="/ADFCSC2026/img/malware4.png" width=50% height=50%>
+
+Answering all the questions correctly gives us the FLAG: HTB{unp4ck1ng_4nd_Str1ngs_1s_4ll_y0u_n33d_cf615f368d5183085e8ed10718dac4af}.
+
+<img src="/ADFCSC2026/img/malware5.png" width=100% height=100%>
+
 
 
